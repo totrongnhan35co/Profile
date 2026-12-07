@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.log
+npm-debug.log*
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts
+storage/uploads/*
+!storage/uploads/.gitkeep
