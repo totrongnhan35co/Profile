@@ -260,7 +260,7 @@ export async function getRelatedProjects(project: Project, limit = 3): Promise<P
     categoryClause = `AND (p.category_id = ? OR p.category_id IS NULL)`;
     params.push(project.category_id);
   }
-  params.push(limit);
+  const safeLimit = Math.min(Math.max(Math.trunc(limit), 1), 20);
   const rows = await query<Project>(
     `SELECT ${PROJECT_BASE_COLUMNS}
        FROM projects p
@@ -268,7 +268,7 @@ export async function getRelatedProjects(project: Project, limit = 3): Promise<P
       WHERE p.publication_status = 'published' AND p.deleted_at IS NULL
         AND p.id <> ? ${categoryClause}
       ORDER BY p.featured DESC, p.created_at DESC
-      LIMIT ?`,
+      LIMIT ${safeLimit}`,
     params
   );
   return hydrateProjects(rows);
